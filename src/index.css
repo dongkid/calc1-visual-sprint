@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #FAF8F4;
+  --bg-card: #FFFFFF;
+  --ink-primary: #14213D;
+  --ink-muted: #52607A;
+  --border-soft: #E5E0D5;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+}
+
+.katex {
+  font-size: 1.04em;
+}
