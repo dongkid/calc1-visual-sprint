@@ -3,17 +3,88 @@
 :root {
   --bg-paper: #FAF8F4;
   --bg-card: #FFFFFF;
+  --bg-subtle: #F2EFE9;
   --ink-primary: #14213D;
-  --ink-muted: #52607A;
+  --ink-secondary: #334155;
+  --ink-muted: #64748B;
   --border-soft: #E5E0D5;
+  --accent-amber: #D97706;
+  --accent-teal: #0F766E;
+}
+
+.dark-theme {
+  --bg-paper: #111827;
+  --bg-card: #1E293B;
+  --bg-subtle: #0F172A;
+  --ink-primary: #F1F5F9;
+  --ink-secondary: #CBD5E1;
+  --ink-muted: #94A3B8;
+  --border-soft: #334155;
 }
 
 body {
   font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
   background-color: var(--bg-paper);
   color: var(--ink-primary);
+  background-image: radial-gradient(rgba(20, 33, 61, 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.dark-theme body {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+.paper-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 2px 10px rgba(20, 33, 61, 0.04);
+}
+
+.dark-theme .paper-card {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
 }
 
 .katex {
-  font-size: 1.04em;
+  font-size: 1.05em;
+}
+
+.katex-display {
+  margin: 0.45em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+/* Custom range slider for interactive math labs */
+input[type="range"].math-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #CBD5E1;
+  outline: none;
+}
+
+input[type="range"].math-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0F766E;
+  cursor: pointer;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
 }

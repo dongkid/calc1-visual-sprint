@@ -1,24 +1,61 @@
-import { RULES } from './data/rules'
-import { QUESTIONS } from './data/questions'
-import { RichMath } from './components/MathTex'
+import { useState } from 'react'
+import { Navbar } from './components/Navbar'
+import { DashboardView } from './views/DashboardView'
+import { useProgress } from './store/useProgress'
+import type { NavTab } from './types'
 
 export default function App() {
+  const {
+    progress,
+    variantSolvedCount,
+    setSprintMode,
+    toggleDarkMode,
+    resetAll,
+  } = useProgress()
+
+  const [activeTab, setActiveTab] = useState<NavTab>('dashboard')
+  const [selectedRuleId, setSelectedRuleId] = useState<number>(1)
+
+  const handleOpenRule = (ruleId: number) => {
+    setSelectedRuleId(ruleId)
+    setActiveTab('lessons')
+  }
+
   return (
-    <div className="min-h-screen p-8 max-w-4xl mx-auto">
-      <h1 className="text-3xl font-bold tracking-tight">高数Ⅰ 极速图解通关舱</h1>
-      <p className="mt-2 text-slate-600">
-        v02 数据底座校验：已加载 {RULES.length} 条傻瓜规则、{QUESTIONS.length} 道原题。
-      </p>
-      <div className="mt-6 grid gap-3">
-        {RULES.slice(0, 3).map((r) => (
-          <div key={r.id} className="rounded-xl border border-stone-200 bg-white p-4">
-            <div className="font-semibold">{r.index}. {r.title}</div>
-            <div className="mt-1 text-sm text-slate-600">
-              <RichMath text={r.mantra} />
-            </div>
+    <div className="min-h-screen flex flex-col">
+      <Navbar
+        activeTab={activeTab}
+        onChangeTab={setActiveTab}
+        learnedCount={progress.masteredRules.length}
+        solvedCount={progress.solvedQuestions.length}
+        wrongCount={Object.keys(progress.mistakes).length}
+        darkMode={progress.darkMode}
+        onToggleDark={toggleDarkMode}
+      />
+
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+        {activeTab === 'dashboard' && (
+          <DashboardView
+            progress={progress}
+            variantSolvedCount={variantSolvedCount}
+            onSetSprintMode={setSprintMode}
+            onOpenRule={handleOpenRule}
+            onChangeTab={setActiveTab}
+            onReset={resetAll}
+          />
+        )}
+
+        {activeTab !== 'dashboard' && (
+          <div className="paper-card rounded-2xl p-8 text-center">
+            <h2 className="text-xl font-bold">
+              模块建设中（{activeTab} · 规则 R{String(selectedRuleId).padStart(2, '0')}）
+            </h2>
+            <p className="mt-2 text-sm text-[var(--ink-muted)]">
+              将在接下来的迭代版本中逐步实装。
+            </p>
           </div>
-        ))}
-      </div>
+        )}
+      </main>
     </div>
   )
 }
